@@ -3,8 +3,8 @@
 <title>My Library App - Privacy Policy</title><link rel="stylesheet" href="style.css"></head>
 <body><main>
 <h1>Privacy Policy</h1>
-<p><strong>My Library App</strong> (package <code>com.mylibrary.app</code>) &middot; Last updated: 26 November 2026</p>
-<p>My Library App is a personal and household book library. This policy explains what information the app handles, why, who receives it, and the choices you have. We do not sell your data, show ads, or use analytics or advertising trackers.</p>
+<p><strong>My Library App</strong> (package <code>com.mylibrary.app</code>) &middot; Last updated: 29 November 2026</p>
+<p>My Library App is a personal and household book library. This policy explains what information the app handles, why, who receives it, and the choices you have. We do not sell your data or show ads, and we add no advertising or tracking tools. The barcode scanner library we use sends Google some usage and diagnostic data (see <a href="#mlkit">Barcode scanner data</a>).</p>
 
 <h2>Who is responsible</h2>
 <p>The app is published by Daniel Abayev ("we"). Contact: <a href="mailto:mylibraryappmail@gmail.com">mylibraryappmail@gmail.com</a>.</p>
@@ -18,9 +18,14 @@
 <tr><td><strong>Camera images</strong> - barcode scans, and shelf photos you choose to scan.</td><td>Barcodes are read on your device. A shelf photo is sent once to our server and on to Google's Gemini service to recognise the books on it. <strong>We do not store the photo unless you choose to share it</strong> (see <a href="#shared-photos">Shelf photos you choose to share</a>). Google handles it under the <a href="https://ai.google.dev/gemini-api/terms">Gemini API terms</a>: it may keep it for a limited time, and depending on the service tier may use it to improve its products, including with human review. Photograph only your books, with no people or personal documents.</td></tr>
 <tr><td><strong>Number of scans</strong></td><td>During the test period we count how many shelf photos each account sends to be scanned, to understand usage and cost. Only the number is kept, not the photos or their results, and it is deleted with your account.</td></tr>
 <tr><td><strong>Search terms and ISBNs</strong> you look up.</td><td>Sent to our server and on to Google Books and Open Library to fetch book details and covers.</td></tr>
+<tr><td><strong>Terms and blocks</strong> - the version of the <a href="terms.html">terms of use</a> you accepted and when, and the people you block.</td><td>To record your agreement and to stop contact between you and the people you blocked. Blocked people are not told.</td></tr>
+<tr><td><strong>Reports</strong> you send about another person: the reason, anything you write, and a copy of what you could see of that person at the time (name, email, household name, books, groups, wishlist and borrow messages).</td><td>To review the report and act on it. The people who maintain the app can read it. The reported person is not told who sent it.</td></tr>
 <tr><td><strong>Reading reminder settings</strong> and your chosen theme.</td><td>Stored only on your device. Reminders are local notifications; no data is sent anywhere.</td></tr>
 </table>
 <p>We do not collect your location, contacts, advertising id, or device identifiers for tracking.</p>
+
+<h2 id="mlkit">Barcode scanner data</h2>
+<p>The app reads barcodes with Google's ML Kit. The camera images are processed on your device and are not sent to Google by ML Kit. ML Kit does automatically send Google information about your device (such as manufacturer, model and Android version) and about the app (package name and version), identifiers for the installation that are not meant to identify you or your device, performance measurements, scanner settings, sizes of what it processes, events and error codes. Google uses this for diagnostics and usage analytics. It is encrypted in transit. See <a href="https://developers.google.com/ml-kit/android-data-disclosure">Google's ML Kit data disclosure</a> and <a href="https://policies.google.com/privacy">privacy policy</a>.</p>
 
 <h2 id="shared-photos">Shelf photos you choose to share</h2>
 <p>This is optional and nothing happens without your consent. If you edit or skip at least 10% of the books you review from a scan, the app may ask whether we can keep that photo. It shows you the photo and asks every time. Saying no changes nothing in the app.</p>
@@ -45,16 +50,17 @@
 <h2>Who receives data (service providers)</h2>
 <ul>
 <li><strong>Supabase</strong> - hosts our database, sign-in and server functions. Your account and library content are stored there.</li>
-<li><strong>Google</strong> - Sign in with Google; the Gemini API (shelf photo recognition); the Google Books API (book details). Google processes this data under its own <a href="https://policies.google.com/privacy">privacy policy</a>.</li>
-<li><strong>Open Library</strong> (Internet Archive) - fallback source of book details and covers, receiving only ISBNs or search terms.</li>
+<li><strong>Google</strong> - Sign in with Google; the Gemini API (shelf photo recognition); the Google Books API (book details); ML Kit (barcode scanner data, described above). Google processes this data under its own <a href="https://policies.google.com/privacy">privacy policy</a>.</li>
+<li><strong>Open Library</strong> (Internet Archive) - fallback source of book details and covers. Our server sends it ISBNs or search terms.</li>
 </ul>
+<p>Book cover images are loaded by your device directly from Google Books or Open Library, so those services receive your device's IP address and which covers it asks for.</p>
 <p>Data is encrypted in transit (HTTPS). Access to each library is restricted by database rules: you can read your own data and your household's; people you share with can only read your library, request to borrow, and claim wishlist gifts.</p>
 
 <h2>Sharing with other people</h2>
-<p>What you share is your choice. When you share your library with someone by email, they can see your books, including the status, rating and who has borrowed them, and your wishlist. They cannot see your notes. Household members can view and edit the shared household library, including the notes. You can stop sharing at any time.</p>
+<p>What you share is your choice. When you share your library with someone by email, they can see your books, including the status, rating and who has borrowed them, and your wishlist. They cannot see your notes. Household members can view and edit the shared household library, including the notes. You can stop sharing at any time, remove a library someone shared with you, and report or block people you are connected to. The <a href="terms.html">terms of use</a> set the rules for what you may share.</p>
 
 <h2>Retention and deletion</h2>
-<p>We keep your data while your account exists, except shared shelf photos, which are deleted after 12 months at the latest. You can delete your account at any time inside the app: <em>Settings &rarr; Delete my account</em>. This permanently removes your profile, books, groups, wishlist, shares, borrow requests, gift claims and any shelf photos you shared from our servers. A household you created is deleted for its members as well. You can also request deletion by email; see <a href="delete-account.html">how to delete your account</a>. Copies may remain for a limited time in the backups and logs of our service providers.</p>
+<p>We keep your data while your account exists, except shared shelf photos, which are deleted after 12 months at the latest. You can delete your account at any time inside the app: <em>Settings &rarr; Delete my account</em>. This permanently removes your profile, books, groups, wishlist, shares, borrow requests, gift claims, your terms acceptance, your blocks, reports you sent, reports about you and any shelf photos you shared from our servers. A household you created is deleted for its members as well. You can also request deletion by email; see <a href="delete-account.html">how to delete your account</a>. Copies may remain for a limited time in the backups and logs of our service providers.</p>
 
 <h2>Your rights</h2>
 <p>You may ask us for a copy of your data, to correct it, or to delete it, by emailing us. Depending on where you live (for example the EU/UK under GDPR, or California under CCPA) you may have additional rights, which we will honour.</p>
