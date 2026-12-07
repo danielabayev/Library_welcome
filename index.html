@@ -41,7 +41,7 @@
   // Where to send people who do not have the app yet (a Play Store link once the app is published).
   // Leave empty to show install instructions only.
   var INSTALL_URL = "";
-  var APP_ID = "com.mylibrary.app";
+  var APP_ID = "com.mylibraryapp";
 
   var raw = new URLSearchParams(location.search).get("code") || "";
   var code = raw.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
