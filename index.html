@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Join my library</title>
+<title>My Library invitation</title>
 <style>
   :root { --bg:#faf8f5; --fg:#1f1b16; --muted:#6b645b; --card:#fff; --accent:#8a4b14; --on-accent:#fff; --border:#e5dfd6; }
   @media (prefers-color-scheme: dark) {
@@ -25,13 +25,13 @@
 </head>
 <body>
 <main>
-  <h1>Join my library share</h1>
+  <h1 id="title">Join my library share</h1>
   <div id="with-code" hidden>
-    <p>Your invite code</p>
+    <p id="intro">Your invite code</p>
     <div class="code" id="code"></div>
     <a class="button" id="open" href="#">Open in the app</a>
     <a class="button secondary" id="install" href="#" hidden>Install the app</a>
-    <p>Nothing happened? Make sure My Library is installed and open this page in Chrome (not inside WhatsApp or another app). Or open the <b>Friends and family</b> tab in the app and type the code above in <b>Invite code</b>.</p>
+    <p>Nothing happened? Make sure My Library is installed and open this page in Chrome (not inside WhatsApp or another app). <span id="fallback">Or open the <b>Friends and family</b> tab in the app and type the code above in <b>Invite code</b>.</span></p>
   </div>
   <div id="no-code" hidden>
     <p>This invitation link has no valid invite code. Ask for a new one.</p>
@@ -43,15 +43,25 @@
   var INSTALL_URL = "";
   var APP_ID = "com.mylibraryapp";
 
-  var raw = new URLSearchParams(location.search).get("code") || "";
+  // ?code=XXXXXXXX is a household invitation; ?friend=XXXXXXXX is a friend link (a request the owner must approve).
+  var params = new URLSearchParams(location.search);
+  var isFriend = params.has("friend");
+  var raw = params.get(isFriend ? "friend" : "code") || "";
   var code = raw.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
+  var host = isFriend ? "friend" : "join";
+  if (code && isFriend) {
+    document.getElementById("title").textContent = "Be friends in My Library";
+    document.getElementById("intro").textContent = "Open the app to ask to be friends. Nothing is shared until the other person approves.";
+    document.getElementById("code").hidden = true;
+    document.getElementById("fallback").hidden = true;
+  }
   if (code) {
-    var scheme = "mylibrary://join?code=" + code;
+    var scheme = "mylibrary://" + host + "?code=" + code;
     // On Android an intent: link opens the app when it is installed and falls back to the install page otherwise;
     // it is more reliable than the bare scheme in Chrome.
     var link = scheme;
     if (/Android/i.test(navigator.userAgent)) {
-      link = "intent://join?code=" + code + "#Intent;scheme=mylibrary;package=" + APP_ID + ";" +
+      link = "intent://" + host + "?code=" + code + "#Intent;scheme=mylibrary;package=" + APP_ID + ";" +
         (INSTALL_URL ? "S.browser_fallback_url=" + encodeURIComponent(INSTALL_URL) + ";" : "") + "end";
     }
     document.getElementById("code").textContent = code;
