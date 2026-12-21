@@ -43,7 +43,7 @@
   var INSTALL_URL = "";
   var APP_ID = "com.mylibraryapp";
 
-  // ?code=XXXXXXXX is a household invitation; ?friend=XXXXXXXX is a friend link (a request the owner must approve).
+  // ?code=XXXXXXXX is a household invitation; ?friend=XXXXXXXX is a friend link (the person who sent it has already agreed; whoever opens it decides).
   var params = new URLSearchParams(location.search);
   var isFriend = params.has("friend");
   var raw = params.get(isFriend ? "friend" : "code") || "";
@@ -51,7 +51,7 @@
   var host = isFriend ? "friend" : "join";
   if (code && isFriend) {
     document.getElementById("title").textContent = "Be friends in My Library";
-    document.getElementById("intro").textContent = "Open the app to ask to be friends. Nothing is shared until the other person approves.";
+    document.getElementById("intro").textContent = "Open the app to become friends. Your libraries are shared only if you approve there.";
     document.getElementById("code").hidden = true;
     document.getElementById("fallback").hidden = true;
   }
